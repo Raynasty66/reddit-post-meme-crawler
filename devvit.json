@@ -1,0 +1,92 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "slandermemescrap",
+  "post": {
+    "dir": "public",
+    "entrypoints": {
+      "default": {
+        "inline": true,
+        "entry": "splash.html"
+      },
+      "game": {
+        "entry": "game.html"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.js"
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Create a new post",
+        "description": "slandermemescrap",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-create"
+      }
+    ]
+  },
+  "triggers": {
+    "onAppInstall": "/internal/on-app-install"
+  },
+  "scripts": {
+    "dev": "node --experimental-strip-types ./tools/build.ts --watch",
+    "build": "node --experimental-strip-types ./tools/build.ts --minify"
+  },
+  "dev": {
+    "subreddit": "slandermemescrap_dev"
+  },
+  "permissions": {
+    "reddit": true,
+    "http": {
+      "enable": true,
+      "domains": [
+        "gvrsaqbcpimvpgmtepbg.supabase.co",
+        "gvrsaqbcpimvpgmtepbg.storage.supabase.co",
+        "0c11493449ff615e0d1cb301ea43c2ae.r2.cloudflarestorage.com",
+        "preview.redd.it"
+      ]
+    }
+  },
+  "settings": {
+    "global": {
+      "SUPABASE_URL": {
+        "type": "string",
+        "label": "Supabase Project URL",
+        "defaultValue": ""
+      },
+      "SUPABASE_KEY": {
+        "type": "string",
+        "label": "Supabase API Key",
+        "defaultValue": ""
+      },
+      "SUPABASE_STORAGE_KEY_ID": {
+        "type": "string",
+        "label": "Supabase Storage Access Key ID",
+        "defaultValue": ""
+      },
+      "SUPABASE_STORAGE_SECRET_KEY": {
+        "type": "string",
+        "label": "Supabase Storage Secret Key",
+        "defaultValue": ""
+      },
+      "R2_ACCOUNT_ID": {
+        "type": "string",
+        "label": "Cloudflare R2 Account ID",
+        "defaultValue": ""
+      },
+      "R2_ACCESS_KEY": {
+        "type": "string",
+        "label": "Cloudflare R2 Access Key ID",
+        "defaultValue": ""
+      },
+      "R2_SECRET_KEY": {
+        "type": "string",
+        "label": "Cloudflare R2 Secret Access Key",
+        "defaultValue": ""
+      }
+    }
+  }
+}

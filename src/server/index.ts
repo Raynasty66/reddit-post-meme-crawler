@@ -1,0 +1,11 @@
+import { createServer, getServerPort } from "@devvit/web/server";
+import { serverOnRequest } from "./server.ts";
+import { reddit } from '@devvit/reddit';
+
+
+
+const server = createServer(serverOnRequest);
+const port: number = getServerPort();
+
+server.on("error", (err) => console.error(`server error; ${err.stack}`));
+server.listen(port);
