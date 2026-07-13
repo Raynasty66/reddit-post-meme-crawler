@@ -16,7 +16,7 @@
     "node": ">=22.6.0"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1063.0",
+    "@aws-sdk/client-s3": "^3.1086.0",
     "@devvit/web": "0.13.2",
     "@supabase/supabase-js": "^2.107.0",
     "devvit": "^0.13.2",
